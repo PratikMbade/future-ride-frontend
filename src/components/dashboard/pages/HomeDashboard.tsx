@@ -23,6 +23,48 @@ function Skeleton({ className = '' }: { className?: string }) {
   return <div className={`animate-pulse rounded-lg bg-white/[0.05] ${className}`} />
 }
 
+// Same look as the colorful "Global" cards on the Daily Royalty Pool page.
+function GlowStatCard({
+  icon, label, value, suffix, accent, testId,
+}: {
+  icon: React.ReactNode
+  label: string
+  value: string
+  suffix?: string
+  accent: string
+  testId?: string
+}) {
+  return (
+    <div
+      data-testid={testId}
+      className="relative rounded-2xl border p-4 sm:p-5 overflow-hidden transition-transform duration-200 hover:-translate-y-0.5"
+      style={{
+        background: `linear-gradient(135deg, ${accent}55 0%, ${accent}1A 45%, rgba(8,15,38,0.96) 100%)`,
+        borderColor: `${accent}80`,
+        boxShadow: `0 12px 32px -14px ${accent}99`,
+      }}
+    >
+      <div
+        className="absolute -top-10 -right-10 w-28 h-28 rounded-full blur-3xl opacity-25 pointer-events-none"
+        style={{ background: accent }}
+      />
+      <div className="relative z-10 flex items-center gap-2.5 mb-3">
+        <div
+          className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+          style={{ background: `${accent}1F`, border: `1px solid ${accent}55`, color: accent }}
+        >
+          {icon}
+        </div>
+        <span className="text-[11px] sm:text-xs font-bold tracking-[0.12em] uppercase text-white/60">{label}</span>
+      </div>
+      <p className="relative z-10 font-black text-white font-mono leading-tight tracking-tight truncate text-2xl sm:text-3xl">
+        {value}
+        {suffix && <span className="text-sm font-normal ml-1.5 text-white/60">{suffix}</span>}
+      </p>
+    </div>
+  )
+}
+
 // ─── types ──────────────────────────────────────────────
 // Mirrors getMe's response shape exactly — DB-only, fast.
 export interface DashboardMe {
@@ -222,10 +264,10 @@ const allRecentRows: IncomeRow[] = (recentQ.data ?? []).map(r => ({
   const totalLostIncome = onChainRegister.data.levelLostIncome + onChainRegister.data.generationLostIncome
 
   const quickStats = [
-    { testId: 'stat-direct-team', label: 'Direct Team',     value: isLoading ? '—' : String(me?.directTeamCount ?? 0),     icon: Users,       color: '#8B5CF6' },
-    { testId: 'stat-my-generation', label: 'Matrix Team',   value: isLoading ? '—' : String(me?.totalGenerationTeam ?? 0), icon: Network,     color: '#F59E0B' },
-    { testId: 'stat-community', label: 'Generation Team',   value: isLoading ? '—' : String(me?.totalTeamCount ?? 0),      icon: Activity,    color: '#F59E0B' },
-    { testId: 'stat-active-package', label: 'Active Package', value: isLoading ? '—' : (me?.highestPackage ? PACKAGE_NAMES[me.highestPackage - 1] ?? String(me.highestPackage) : 'None'),   icon: Package,     color: '#06B6D4' },
+    { testId: 'stat-direct-team', label: 'Direct Team',     value: isLoading ? '—' : String(me?.directTeamCount ?? 0),     icon: Users,       color: '#A855F7' },
+    { testId: 'stat-my-generation', label: 'Matrix Team',   value: isLoading ? '—' : String(me?.totalGenerationTeam ?? 0), icon: Network,     color: '#F5A623' },
+    { testId: 'stat-community', label: 'Generation Team',   value: isLoading ? '—' : String(me?.totalTeamCount ?? 0),      icon: Activity,    color: '#22C55E' },
+    { testId: 'stat-active-package', label: 'Active Package', value: isLoading ? '—' : (me?.highestPackage ? PACKAGE_NAMES[me.highestPackage - 1] ?? String(me.highestPackage) : 'None'),   icon: Package,     color: '#38BDF8' },
   ]
 
   return (
@@ -384,15 +426,7 @@ const allRecentRows: IncomeRow[] = (recentQ.data ?? []).map(r => ({
       {/* ── Team & Package quick stats ── */}
       <motion.div initial="hidden" animate="visible" custom={3} variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         {quickStats.map(({ testId, label, value, icon: Icon, color }) => (
-          <div key={label} data-testid={testId} className="rounded-2xl border border-white/10 bg-[#080F26] p-6 sm:p-8 flex items-center gap-5 shadow-[0_8px_20px_-12px_rgba(0,0,0,0.6)] min-h-[140px] sm:min-h-[160px]">
-            <div className="shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${color}26` }}>
-              <Icon size={28} style={{ color }} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm sm:text-base font-bold tracking-wider uppercase text-white mb-1">{label}</p>
-              <p className="text-3xl sm:text-4xl font-black text-white truncate" style={{ fontFamily: 'Outfit' }}>{value}</p>
-            </div>
-          </div>
+          <GlowStatCard key={label} testId={testId} icon={<Icon size={17} />} label={label} value={value} accent={color} />
         ))}
       </motion.div>
 
@@ -406,23 +440,15 @@ const allRecentRows: IncomeRow[] = (recentQ.data ?? []).map(r => ({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {coreIncomeCards.map(({ label, value, color, icon: Icon, loading }) => (
-            <div
+            <GlowStatCard
               key={label}
-              data-testid={`dist-${label.toLowerCase().replace(/\s+/g, '-')}`}
-              className="relative rounded-2xl p-5 sm:p-6 overflow-hidden border border-white/10 bg-[#080F26] shadow-[0_8px_20px_-12px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              <div className="absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${color}66, transparent)` }} />
-              <div className="flex items-start justify-between gap-2 mb-4">
-                <p className="text-xs font-bold tracking-widest uppercase" style={{ color }}>{label}</p>
-                <div className="shrink-0 w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${color}1a` }}>
-                  <Icon size={18} style={{ color }} />
-                </div>
-              </div>
-              <p className="text-3xl sm:text-4xl font-black text-white" style={{ fontFamily: 'Outfit' }}>
-                {isLoading || loading ? '—' : (value ?? 0).toFixed(2)}
-                <span className="text-sm font-normal ml-2" style={{ color }}>USDT</span>
-              </p>
-            </div>
+              testId={`dist-${label.toLowerCase().replace(/\s+/g, '-')}`}
+              icon={<Icon size={17} />}
+              label={label}
+              value={isLoading || loading ? '—' : (value ?? 0).toFixed(2)}
+              suffix="USDT"
+              accent={color}
+            />
           ))}
         </div>
       </motion.div>
@@ -436,20 +462,15 @@ const allRecentRows: IncomeRow[] = (recentQ.data ?? []).map(r => ({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {lapsedIncomeCards.map(({ label, value, color, icon: Icon, loading }) => (
-            <div key={label} data-testid={`dist-${label.toLowerCase().replace(/\s+/g, '-')}`} className="relative rounded-2xl p-5 sm:p-6 overflow-hidden border border-white/10 bg-[#080F26]">
-              <div className="flex items-center gap-4">
-                <div className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center" style={{ backgroundColor: `${color}1a` }}>
-                  <Icon size={20} style={{ color }} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-bold tracking-widest uppercase mb-1" style={{ color }}>{label}</p>
-                  <p className="text-2xl sm:text-3xl font-black text-white" style={{ fontFamily: 'Outfit' }}>
-                    {isLoading || loading ? '—' : (value ?? 0).toFixed(2)}
-                    <span className="text-sm font-normal ml-2" style={{ color }}>USDT</span>
-                  </p>
-                </div>
-              </div>
-            </div>
+            <GlowStatCard
+              key={label}
+              testId={`dist-${label.toLowerCase().replace(/\s+/g, '-')}`}
+              icon={<Icon size={17} />}
+              label={label}
+              value={isLoading || loading ? '—' : (value ?? 0).toFixed(2)}
+              suffix="USDT"
+              accent={color}
+            />
           ))}
         </div>
       </motion.div>
