@@ -403,3 +403,37 @@ export interface DubaiTourGenerationBusinessResponse {
     end: string
   }
 }
+export interface AwardTierStatus {
+  id: string
+  target: number
+  reward: number
+  totalSlots: number
+  filledSlots: number
+  remainingSlots: number
+  targetReached: boolean
+  reachedAt: string | null
+  isAwarded: boolean
+  position: number | null
+}
+
+export interface AwardProgramResponse {
+  success: boolean
+  status: 'upcoming' | 'live' | 'closed'
+  directBusiness: number
+  contributingDirects: number
+  totalDirects: number
+  awardedTier: { id: string; target: number; reward: number; position: number | null } | null
+  nextTier: { id: string; target: number; reward: number; remainingBusiness: number } | null
+  tiers: AwardTierStatus[]
+  totals: {
+    awardPool: number
+    qualifiedMembers: number
+    filledSlots: number
+  }
+  window: {
+    start: string
+    end: string
+    timezone: string
+  }
+  computedAt: string
+}
