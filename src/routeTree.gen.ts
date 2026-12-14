@@ -18,7 +18,6 @@ import { Route as LoginIndexRouteImport } from './routes/login/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardUserIncomeLookupRouteImport } from './routes/dashboard/user-income-lookup'
 import { Route as DashboardUpgradeHoldingHistoryRouteImport } from './routes/dashboard/upgrade-holding-history'
-import { Route as DashboardRoyaltyRouteImport } from './routes/dashboard/royalty'
 import { Route as DashboardPackageBuyHistoryRouteImport } from './routes/dashboard/package-buy-history'
 import { Route as DashboardOtherUserRouteImport } from './routes/dashboard/other-user'
 import { Route as DashboardGenerationTreeRouteImport } from './routes/dashboard/generation-tree'
@@ -85,11 +84,6 @@ const DashboardUpgradeHoldingHistoryRoute =
     path: '/upgrade-holding-history',
     getParentRoute: () => DashboardRouteRoute,
   } as any)
-const DashboardRoyaltyRoute = DashboardRoyaltyRouteImport.update({
-  id: '/royalty',
-  path: '/royalty',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
 const DashboardPackageBuyHistoryRoute =
   DashboardPackageBuyHistoryRouteImport.update({
     id: '/package-buy-history',
@@ -206,7 +200,6 @@ export interface FileRoutesByFullPath {
   '/dashboard/generation-tree': typeof DashboardGenerationTreeRoute
   '/dashboard/other-user': typeof DashboardOtherUserRoute
   '/dashboard/package-buy-history': typeof DashboardPackageBuyHistoryRoute
-  '/dashboard/royalty': typeof DashboardRoyaltyRoute
   '/dashboard/upgrade-holding-history': typeof DashboardUpgradeHoldingHistoryRoute
   '/dashboard/user-income-lookup': typeof DashboardUserIncomeLookupRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -234,7 +227,6 @@ export interface FileRoutesByTo {
   '/dashboard/generation-tree': typeof DashboardGenerationTreeRoute
   '/dashboard/other-user': typeof DashboardOtherUserRoute
   '/dashboard/package-buy-history': typeof DashboardPackageBuyHistoryRoute
-  '/dashboard/royalty': typeof DashboardRoyaltyRoute
   '/dashboard/upgrade-holding-history': typeof DashboardUpgradeHoldingHistoryRoute
   '/dashboard/user-income-lookup': typeof DashboardUserIncomeLookupRoute
   '/dashboard': typeof DashboardIndexRoute
@@ -265,7 +257,6 @@ export interface FileRoutesById {
   '/dashboard/generation-tree': typeof DashboardGenerationTreeRoute
   '/dashboard/other-user': typeof DashboardOtherUserRoute
   '/dashboard/package-buy-history': typeof DashboardPackageBuyHistoryRoute
-  '/dashboard/royalty': typeof DashboardRoyaltyRoute
   '/dashboard/upgrade-holding-history': typeof DashboardUpgradeHoldingHistoryRoute
   '/dashboard/user-income-lookup': typeof DashboardUserIncomeLookupRoute
   '/dashboard/': typeof DashboardIndexRoute
@@ -297,7 +288,6 @@ export interface FileRouteTypes {
     | '/dashboard/generation-tree'
     | '/dashboard/other-user'
     | '/dashboard/package-buy-history'
-    | '/dashboard/royalty'
     | '/dashboard/upgrade-holding-history'
     | '/dashboard/user-income-lookup'
     | '/dashboard/'
@@ -325,7 +315,6 @@ export interface FileRouteTypes {
     | '/dashboard/generation-tree'
     | '/dashboard/other-user'
     | '/dashboard/package-buy-history'
-    | '/dashboard/royalty'
     | '/dashboard/upgrade-holding-history'
     | '/dashboard/user-income-lookup'
     | '/dashboard'
@@ -355,7 +344,6 @@ export interface FileRouteTypes {
     | '/dashboard/generation-tree'
     | '/dashboard/other-user'
     | '/dashboard/package-buy-history'
-    | '/dashboard/royalty'
     | '/dashboard/upgrade-holding-history'
     | '/dashboard/user-income-lookup'
     | '/dashboard/'
@@ -443,13 +431,6 @@ declare module '@tanstack/react-router' {
       path: '/upgrade-holding-history'
       fullPath: '/dashboard/upgrade-holding-history'
       preLoaderRoute: typeof DashboardUpgradeHoldingHistoryRouteImport
-      parentRoute: typeof DashboardRouteRoute
-    }
-    '/dashboard/royalty': {
-      id: '/dashboard/royalty'
-      path: '/royalty'
-      fullPath: '/dashboard/royalty'
-      preLoaderRoute: typeof DashboardRoyaltyRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
     '/dashboard/package-buy-history': {
@@ -590,7 +571,6 @@ interface DashboardRouteRouteChildren {
   DashboardGenerationTreeRoute: typeof DashboardGenerationTreeRoute
   DashboardOtherUserRoute: typeof DashboardOtherUserRoute
   DashboardPackageBuyHistoryRoute: typeof DashboardPackageBuyHistoryRoute
-  DashboardRoyaltyRoute: typeof DashboardRoyaltyRoute
   DashboardUpgradeHoldingHistoryRoute: typeof DashboardUpgradeHoldingHistoryRoute
   DashboardUserIncomeLookupRoute: typeof DashboardUserIncomeLookupRoute
   DashboardIndexRoute: typeof DashboardIndexRoute
@@ -615,7 +595,6 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardGenerationTreeRoute: DashboardGenerationTreeRoute,
   DashboardOtherUserRoute: DashboardOtherUserRoute,
   DashboardPackageBuyHistoryRoute: DashboardPackageBuyHistoryRoute,
-  DashboardRoyaltyRoute: DashboardRoyaltyRoute,
   DashboardUpgradeHoldingHistoryRoute: DashboardUpgradeHoldingHistoryRoute,
   DashboardUserIncomeLookupRoute: DashboardUserIncomeLookupRoute,
   DashboardIndexRoute: DashboardIndexRoute,
@@ -657,12 +636,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

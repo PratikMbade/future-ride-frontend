@@ -137,7 +137,7 @@ export default function TotalTeamPage() {
         <div className="flex flex-col gap-0.5">
           <span className="font-mono font-bold text-white">{usd(r.totalIncome)}</span>
           <span className="text-[10px] text-white/40 font-mono leading-tight">
-            D: {usd(r.directIncome)} · G: {usd(r.generationIncome)} · L: {usd(r.lapsIncome)} · R: {usd(r.royaltyIncome)}
+            D: {usd(r.directIncome)} · G: {usd(r.generationIncome)} · L: {usd(r.lapsIncome)}
           </span>
         </div>
       ) },

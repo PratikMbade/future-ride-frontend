@@ -8,7 +8,6 @@ import {
   LucideCardSim,
   Link2,
   Merge,
-  Layers,
   Copy,
   Check,
   Clock,
@@ -31,7 +30,6 @@ interface NavItem {
 const NAV: NavItem[] = [
   { label: 'Home',              href: '/dashboard/',                icon: <Home size={17} /> },
   { label: 'Future Ride System',href: '/dashboard/future-ride-system',  icon: <Zap size={17} /> },
-    { label: 'Royalty',href: '/dashboard/royalty',  icon: <Layers size={17} /> },
     { label: 'Daily Royalty Pool',href: '/dashboard/daily-royalty-pool',  icon: <Gift size={17} /> },
     { label: 'Award Program',href: '/dashboard/award-program',  icon: <Trophy size={17} /> },
     // { label: 'Dubai Tour',href: '/dashboard/dubai-tour',  icon: <Plane size={17} /> },
